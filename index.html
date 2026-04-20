@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightVote | Online Poll Maker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="auth-wrapper">
+        <div class="hero-card">
+            <h1>Free Online Poll Maker</h1>
+            <p>Create a fully customized online poll in just a few easy steps.</p>
+            <div class="social-login-group">
+                <button class="btn-social" onclick="socialAuth('Google')">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Logo.svg"> Sign Up with Google
+                </button>
+                <button class="btn-social" onclick="socialAuth('Microsoft')">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg"> Sign Up with Microsoft
+                </button>
+            </div>
+            <div class="divider"><span>OR</span></div>
+            <input type="text" id="login-id" placeholder="Enter Username">
+            <button class="btn-primary-lg" onclick="login()">Sign Up with an email</button>
+            <p style="margin-top:15px; font-size:0.8rem; color:#666;">IT'S FREE!</p>
+        </div>
+    </div>
+
+    <div id="app-shell" style="display: none;">
+        <aside class="sidebar">
+            <div class="sidebar-header" onclick="goHome()">
+                <div class="logo">Bright<span>Vote</span></div>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" id="nav-workspace" onclick="showView('workspace')">📁 All Polls</button>
+                <button class="nav-item" onclick="showView('shared')">👥 Shared with me</button>
+                <button class="nav-item" onclick="showView('favorites')">⭐ Favorites</button>
+                <div class="nav-divider"></div>
+                <button class="nav-item" onclick="showView('templates')">✨ Templates</button>
+            </nav>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h2 id="view-title">My Workspace</h2>
+                <button class="btn-create-poll" onclick="showView('templates')">+ CREATE POLL</button>
+            </header>
+
+            <div class="content-body">
+                <section id="view-workspace" class="view-section">
+                    <div id="empty-state" class="empty-state">
+                        <img src="https://cdn-icons-png.flaticon.com/512/7486/7486744.png" width="100">
+                        <h3>You don't have anything here yet.</h3>
+                        <p>Create your first form to start collecting data.</p>
+                        <button class="btn-outline" onclick="showView('templates')">+ CREATE</button>
+                    </div>
+                    <div id="poll-list" class="poll-grid"></div>
+                </section>
+
+                <section id="view-templates" class="view-section" style="display:none;">
+                    <div class="template-grid">
+                        <div class="template-item pol">
+                            <h3>Political Poll</h3>
+                            <p>Determine what the country thinks of current politics.</p>
+                            <button class="btn-template-use" onclick="startCreator('Political')">Use Template</button>
+                        </div>
+                        <div class="template-item sch">
+                            <h3>Scheduling Poll</h3>
+                            <p>Eradicate scheduling conflicts and streamline meetings.</p>
+                            <button class="btn-template-use" onclick="startCreator('Scheduling')">Use Template</button>
+                        </div>
+                        <div class="template-item str">
+                            <h3>Straw Poll</h3>
+                            <p>Get the general inclination of the public before an election.</p>
+                            <button class="btn-template-use" onclick="startCreator('Straw')">Use Template</button>
+                        </div>
+                        <div class="template-item cls">
+                            <h3>Class Poll</h3>
+                            <p>Quickly collect feedback from students in your class.</p>
+                            <button class="btn-template-use" onclick="startCreator('Class')">Use Template</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-builder" class="view-section" style="display:none;">
+                    <div class="builder-container">
+                        <h2 id="builder-type-label">New Poll</h2>
+                        <input type="text" id="poll-title-input" placeholder="Enter your poll question...">
+                        <div id="options-container">
+                            <input type="text" class="poll-option" placeholder="Option 1">
+                            <input type="text" class="poll-option" placeholder="Option 2">
+                        </div>
+                        <button class="btn-outline" onclick="addOptionField()">+ Add Option</button>
+                        <button class="btn-primary-lg" onclick="savePoll()" style="margin-top:20px;">Save and Publish</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
